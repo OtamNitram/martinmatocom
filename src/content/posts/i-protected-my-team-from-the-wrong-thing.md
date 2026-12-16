@@ -7,6 +7,7 @@ highlight: "That day, I was a thermometer. Today I know I can be something diffe
 closingQuestion: "What about you? Do you see yourself as an anxious leader? Do you prefer to be an umbrella or a thermostat?"
 image: ./images/i-protected-my-team-from-the-wrong-thing.jpg
 imageAlt: "AI-generated image of a closed umbrella leaning against a rainy window, next to a desk with a laptop, a warm lamp and a cup of tea"
+linkedinUrl: "https://www.linkedin.com/feed/update/urn:li:activity:7539067506213347328/"
 draft: false
 ---
 
