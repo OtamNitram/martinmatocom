@@ -3,7 +3,7 @@ title: "I protected my team from the wrong thing."
 description: "My first instinct as a leader was to shield my team from directors joining our retros. I got it wrong, and learned to be a thermostat, not a thermometer."
 date: 2026-12-16
 topic: Leading Teams
-highlight: "I choose to be the thermostat."
+highlight: "Today, being loyal to my team means being authentic and honest, sharing my concerns transparently, but above all giving them the space to share theirs."
 closingQuestion: "What about you? Do you see yourself as an anxious leader? Do you prefer to be an umbrella or a thermostat?"
 image: ./images/i-protected-my-team-from-the-wrong-thing.jpg
 imageAlt: "AI-generated image of a closed umbrella leaning against a rainy window, next to a desk with a laptop, a warm lamp and a cup of tea"
