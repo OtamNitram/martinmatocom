@@ -48,7 +48,8 @@
   .f-left,
   .f-right {
     position: sticky;
-    top: 40px;
+    top: calc(var(--header-offset) + 40px);
+    transition: top var(--header-duration, 0s) ease;
     display: flex;
     flex-direction: column;
     max-width: 220px;

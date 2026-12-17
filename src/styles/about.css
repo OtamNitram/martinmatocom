@@ -43,7 +43,6 @@
 
 /* ===== 1 · Hero: text left, the photo fading in on the right; its box starts 96px before the text ends ===== */
 .about-hero {
-  --header-h: 96px;
   --hero-text-w: min(var(--measure-hero), 55%);
   position: relative;
   display: flex;
@@ -213,7 +212,8 @@
 
 .about-work__head {
   position: sticky;
-  top: var(--space-xl);
+  top: calc(var(--header-offset) + var(--space-xl));
+  transition: top var(--header-duration, 0s) ease;
   display: flex;
   flex-direction: column;
   gap: var(--space-xs);
