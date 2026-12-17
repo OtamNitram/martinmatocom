@@ -60,8 +60,6 @@ if (root) {
   const end = document.getElementById("c-end");
   const dialogs = [...document.querySelectorAll<HTMLDialogElement>("dialog.sheet")];
 
-  let lastY = window.scrollY;
-  let direction: "up" | "down" = "down";
   let lastSection = -1;
   let queued = false;
 
@@ -70,9 +68,6 @@ if (root) {
     const y = window.scrollY;
     const max = Math.max(1, doc.scrollHeight - window.innerHeight);
     const progress = Math.min(100, Math.max(0, Math.round((y / max) * 100)));
-    if (y > lastY + 4) direction = "down";
-    else if (y < lastY - 4) direction = "up";
-    lastY = y;
 
     doc.style.setProperty("--read", `${progress}%`);
 
@@ -104,8 +99,7 @@ if (root) {
     const phone = window.innerWidth < 768;
     const atEnd = !!end && end.getBoundingClientRect().top < window.innerHeight * 0.9;
     const dialogOpen = dialogs.some((dialog) => dialog.open);
-    /* On a phone the tracker follows the reading gesture: finger up (page scrolling down) brings it in; scrolling back up tucks it away. */
-    const show = y > 360 && !atEnd && !dialogOpen && (!phone || direction === "down");
+    const show = y > 360 && !atEnd && !dialogOpen && (!phone || doc.hasAttribute("data-scroll-down"));
     bar?.classList.toggle("hide", !show);
     fade?.classList.toggle("hide", !show);
     if (bar) bar.inert = !show;

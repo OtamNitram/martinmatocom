@@ -31,6 +31,29 @@ document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]").forEach((but
   button.addEventListener("click", () => setTheme(isDark() ? "light" : "dark"));
 });
 
+/* The header and the phone's reading tracker follow the same gesture. Measure from
+   the last turning point so slow scrolls count, but small reversals don't flicker. */
+const header = document.querySelector<HTMLElement>(".site-header");
+if (header) {
+  const threshold = 8;
+  let pivot = 0;
+
+  const updateDirection = () => {
+    // Ignore elastic overscroll at either end of the page.
+    const y = Math.max(0, Math.min(window.scrollY, root.scrollHeight - root.clientHeight));
+    const nearTop = y <= header.offsetHeight;
+    const down = root.hasAttribute("data-scroll-down");
+    pivot = down ? Math.max(pivot, y) : Math.min(pivot, y);
+    if (!nearTop && Math.abs(y - pivot) < threshold) return;
+
+    root.toggleAttribute("data-scroll-down", !nearTop && y > pivot);
+    pivot = y;
+  };
+
+  window.addEventListener("scroll", updateDirection, { passive: true });
+  updateDirection();
+}
+
 /* Mobile menu: opens under the header; choosing a link, Escape or widening the window closes it. */
 const menuButton = document.querySelector<HTMLButtonElement>("[data-menu-button]");
 const menu = document.querySelector<HTMLElement>("[data-menu]");

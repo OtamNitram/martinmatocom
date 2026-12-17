@@ -13,7 +13,6 @@
 /* ===== Hero: one text block on the left edge, the photo fading in on the right =====
    The photo runs up behind the header (the header is opaque), as in the canvas. */
 .home-hero {
-  --header-h: 96px;
   position: relative;
   display: flex;
   flex-direction: column;

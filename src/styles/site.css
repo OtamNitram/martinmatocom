@@ -14,6 +14,9 @@
   --gutter: var(--gutter-lg);
   --side: max(var(--gutter), calc((100% - var(--container-max)) / 2 + var(--gutter)));
   --section: 48px;
+  --header-h: var(--space-xxl);
+  --header-offset: var(--header-h);
+  scroll-padding-top: var(--header-h);
 }
 
 @media (max-width: 1023px) {
@@ -190,7 +193,8 @@ a:focus-visible {
 
 /* ===== Header ===== */
 .site-header {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 5;
   display: flex;
   align-items: center;
@@ -199,6 +203,22 @@ a:focus-visible {
   padding: var(--space-l) var(--side);
   background: var(--surfaces-white);
   box-shadow: var(--shadow-elevation);
+  transition: transform var(--header-duration, 0s) ease;
+}
+
+/* Keep the menu and keyboard focus reachable even while scrolling down. */
+:root[data-scroll-down] .site-header:not(:has(:focus-visible, [aria-expanded="true"])) {
+  transform: translateY(calc(-100% - var(--space-xs)));
+
+  & + main {
+    --header-offset: 0px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --header-duration: 0.2s;
+  }
 }
 
 :root[data-theme="dark"] .site-header {
@@ -344,6 +364,8 @@ a:focus-visible {
     top: 100%;
     left: 0;
     right: 0;
+    max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
     padding: var(--space-xs) var(--side) var(--space-l);
